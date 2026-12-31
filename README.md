@@ -1,8 +1,9 @@
 # Mayara Schatzmann
 
-Portfólio de videomaker em estilo vintage: https://mayaraschatzmann.pages.dev/
+Portfólio de videomaker em estilo vintage: https://mayaraschatzmann.pages.dev
+
+Criado por [Karyvon](https://karyvon.com.br).
 
 - Textos, trabalhos e serviços: `js/dados.js`
 - Imagens e vídeos: `midia/`
-
-Site estático, sem etapa de build.
+- `python monta.py` junta tudo em `../dist`, a versão leve que vai para o ar

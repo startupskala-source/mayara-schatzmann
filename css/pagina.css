@@ -1,3 +1,8 @@
+/* fontes no próprio site: nada de esperar outro servidor */
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:block;src:url(../fontes/cormorant-i-500.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500 600;font-display:block;src:url(../fontes/cormorant-500.woff2) format("woff2")}
+@font-face{font-family:"Covered By Your Grace";font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/covered-400.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400 600;font-display:block;src:url(../fontes/jost-400.woff2) format("woff2")}
 :root{--vinho:#2c0710;--vinho2:#4f0b18;--creme:#f7ead6;--papel:#e9dccb;--rosa:#ff7fb0;--g:max(4.5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -21,9 +26,10 @@ button{font:inherit;color:inherit}
 /* abertura */
 #topo{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;isolation:isolate}
 #fundo,#pelicula{position:absolute;inset:0;width:100%;height:100%}
-#fundo{object-fit:cover;object-position:50% 34%;filter:sepia(.45) contrast(.88)}
-#pelicula{opacity:0}
-.gl #pelicula{opacity:1}.gl #fundo{visibility:hidden}
+#topo{background:linear-gradient(#2c071073,#2c071000 16%,#2c071000 45%,#2c0710cc),url(../midia/abertura.webp) 50% 5%/cover}
+#fundo{object-fit:cover;object-position:50% 5%;filter:sepia(.45) contrast(.88);visibility:hidden}.semgl #fundo{visibility:visible}
+#pelicula{opacity:0;transition:opacity .3s}
+.gl #pelicula{opacity:1}
 #abre{position:absolute;z-index:5;top:10px;right:calc(var(--g) - 12px);width:60px;height:60px;padding:0;border:0;background:none;cursor:pointer;color:var(--creme)}
 #abre i{position:absolute;left:10px;right:10px;top:29px;height:2.5px;border-radius:2px;background:currentColor;box-shadow:0 0 12px #2c0710;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .25s}
 #abre i:nth-child(1){transform:translateY(-10px)}#abre i:nth-child(3){transform:translateY(10px)}
@@ -39,7 +45,7 @@ button{font:inherit;color:inherit}
 .nome{position:absolute;z-index:3;left:var(--g);right:var(--g);bottom:clamp(20px,3.6vw,48px);pointer-events:none}
 .nome a{pointer-events:auto}
 h1{font-size:clamp(50px,8.3vw,156px);line-height:.92;letter-spacing:-.03em;width:fit-content;text-shadow:0 2px 40px #2c071088}
-#marca{position:absolute;z-index:2;left:var(--g);right:var(--g);top:66px;font:500 17vw/.8 "Cormorant Garamond",serif;white-space:nowrap;pointer-events:none}.gl #marca{visibility:hidden}
+#marca{position:absolute;z-index:2;left:var(--g);right:var(--g);top:66px;font:500 17vw/.8 "Cormorant Garamond",serif;white-space:nowrap;pointer-events:none;color:#5c0b1a;visibility:hidden}.semgl #marca{visibility:visible}
 .nome p{max-width:40ch;margin-top:20px;font-size:clamp(20px,1.75vw,27px);line-height:1.38;text-shadow:0 1px 12px #2c0710}
 .bts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
 
@@ -119,6 +125,7 @@ footer{background:url(../midia/grao.webp),var(--vinho);padding:clamp(36px,4vw,64
 footer div{display:flex;flex-wrap:wrap;gap:8px 36px;align-items:center}
 footer span{margin-right:auto}
 footer a{padding:10px 0}
+footer small{display:block;margin-top:clamp(18px,2vw,30px);font-size:18px;color:#e2bfb6}footer small a{display:inline-block;color:var(--creme);font-weight:500}
 footer p{display:flex;justify-content:space-between;align-items:center;font:500 16.8vw/1 "Cormorant Garamond",Garamond,serif;letter-spacing:-.045em;color:#6a1628;margin-top:clamp(24px,3vw,50px);white-space:nowrap}
 footer svg{width:.7em;height:.7em;flex:none;margin:.02em .02em 0 .035em}
 
@@ -149,6 +156,7 @@ dialog[open]{animation:abre .45s ease-out}
  #lista a{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-aspect-ratio:4/5){
+ #topo{background-position:50% 50%}#fundo{object-position:50% 50%}
  h1{font-size:17vw}.nome p{margin-top:14px;font-size:20px}.bts{margin-top:20px}
  .bts .bt{flex:1;padding-inline:8px;font-size:19px}.bts .bt::after{display:none}
  #marca{white-space:normal;overflow-wrap:anywhere}

@@ -20,7 +20,7 @@ TRABALHOS.forEach((t,i)=>{
  t.linhas.forEach(ln=>{if(ln.site){a.append(janela(t,ln));return}
   const r=el('div','pecas'+(ln.length>1?'':' uma'));if(ln.length>1){r.tabIndex=0;r.setAttribute('aria-label','Peças de '+t.nome)}
   ln.forEach(([src,w,h])=>{const n=k++,p=el('button','peca');p.style.setProperty('--r',w/h);p.setAttribute('aria-label',`Ampliar: ${t.nome}, peça ${n+1}`);
-   if(video(src)){const v=el('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'metadata',poster:'midia/fundo.jpg',src:'midia/'+src});p.append(v);olha.observe(v)}
+   if(video(src)){const v=el('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'none',poster:'midia/fundo.jpg',src:'midia/'+src});p.append(v);olha.observe(v)}
    else{const m=el('img');Object.assign(m,{loading:'lazy',width:w,height:h,alt:'',src:'midia/'+src});p.append(m)}
    p.onclick=()=>abre(i,n);r.append(p)});a.append(r)});
  $('obras').append(a)});
