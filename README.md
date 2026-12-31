@@ -1,6 +1,6 @@
 # Mayara Schatzmann
 
-Portfólio de videomaker em estilo vintage: https://startupskala-source.github.io/mayara-schatzmann/
+Portfólio de videomaker em estilo vintage: https://mayaraschatzmann.pages.dev/
 
 - Textos, trabalhos e serviços: `js/dados.js`
 - Imagens e vídeos: `midia/`
