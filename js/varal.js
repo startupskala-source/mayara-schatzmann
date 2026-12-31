@@ -17,7 +17,7 @@ const mostra=()=>{const t=TRABALHOS[at],a=t.itens[k],n=t.itens.length;slide.repl
  if(a.endsWith('.mp4')){const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,autoplay:!calmo,controls:calmo});v.onloadedmetadata=()=>{razao=v.videoWidth/v.videoHeight;paredes()};v.src=$('fundo').src;slide.append(v);v.play?.().catch(()=>{v.controls=true})}
  else{const i=new Image;i.alt=`${t.nome}, ${t.tipo}, imagem ${k+1} de ${n}`;i.onload=()=>{razao=i.naturalWidth/i.naturalHeight;paredes()};i.src='midia/'+a;slide.append(i)}
  $('ot').textContent=t.nome;const p=$('op');p.textContent=t.tipo+(n>1?`, ${k+1} de ${n}`:'');if(t.link){const l=document.createElement('a');l.href=t.link;l.textContent=t.rotulo;p.append('. ',l)}
- $('oz').href=WHATS+'?text='+encodeURIComponent(`Oi, Mayara! Vi "${t.nome}" no seu portfólio e quero um assim.`);$('ant').hidden=$('prox').hidden=n<2;paredes()};
+ $('oz').href=WHATS+'?text='+encodeURIComponent(`Mayara, quero um trabalho como "${t.nome}" (${t.tipo}).`);$('ant').hidden=$('prox').hidden=n<2;paredes()};
 const abre=i=>{at=i;k=0;px=py=0;dlg.showModal();mostra()};
 const anda=d=>{const n=TRABALHOS[at].itens.length;k=(k+d+n)%n;mostra()};
 $('ant').onclick=()=>anda(-1);$('prox').onclick=()=>anda(1);$('sai').onclick=()=>dlg.close();
