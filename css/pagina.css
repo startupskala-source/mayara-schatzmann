@@ -125,7 +125,7 @@ footer{background:url(../midia/grao.webp),var(--vinho);padding:clamp(36px,4vw,64
 footer div{display:flex;flex-wrap:wrap;gap:8px 36px;align-items:center}
 footer span{margin-right:auto}
 footer a{padding:10px 0}
-footer small{display:block;margin-top:clamp(18px,2vw,30px);font-size:18px;color:#e2bfb6}footer small a{display:inline-block;color:var(--creme);font-weight:500}
+footer small{display:flex;align-items:center;gap:8px;margin-top:clamp(18px,2vw,30px);font-size:20px;font-weight:500;color:var(--creme)}footer small svg{width:20px;height:20px;margin:0}
 footer p{display:flex;justify-content:space-between;align-items:center;font:500 16.8vw/1 "Cormorant Garamond",Garamond,serif;letter-spacing:-.045em;color:#6a1628;margin-top:clamp(24px,3vw,50px);white-space:nowrap}
 footer svg{width:.7em;height:.7em;flex:none;margin:.02em .02em 0 .035em}
 
