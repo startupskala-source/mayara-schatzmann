@@ -18,11 +18,10 @@ button{font:inherit;color:inherit}
 @media(hover:hover){.bt:hover{transform:translateY(-2px)}.bt:hover::after{transform:translateX(-3px) scale(1.1)}}
 
 /* abertura */
-#topo{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;touch-action:pan-y;cursor:grab;isolation:isolate}
+#topo{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;isolation:isolate}
 #fundo,#pelicula{position:absolute;inset:0;width:100%;height:100%}
 #fundo{object-fit:cover;object-position:50% 34%;filter:sepia(.45) contrast(.88)}
 #pelicula{opacity:0}
-#canon{position:absolute;z-index:2;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .6s}.gl #canon.ok{opacity:1}
 .gl #pelicula{opacity:1}.gl #fundo{visibility:hidden}
 nav{position:absolute;z-index:3;top:0;left:0;right:0;padding:14px calc(var(--g) - 12px);display:flex;justify-content:flex-end;gap:clamp(0px,1.6vw,22px)}
 nav a{padding:12px;font-size:20px;font-weight:500;text-decoration:none;text-shadow:0 1px 10px #2c0710aa}
@@ -33,8 +32,6 @@ h1{font-size:clamp(50px,8.3vw,156px);line-height:.92;letter-spacing:-.03em;width
 #marca{position:absolute;z-index:2;left:var(--g);right:var(--g);top:66px;font:500 17vw/.8 "Cormorant Garamond",serif;white-space:nowrap;pointer-events:none}.gl #marca{visibility:hidden}
 .nome p{max-width:40ch;margin-top:20px;font-size:clamp(20px,1.75vw,27px);line-height:1.38;text-shadow:0 1px 12px #2c0710}
 .bts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-#dica{position:absolute;z-index:3;left:0;top:0;font:400 30px/1 "Covered By Your Grace",cursive;pointer-events:none;white-space:nowrap;text-shadow:0 1px 8px #2c0710;transition:opacity .5s}
-#dica.off{opacity:0}
 
 /* varal */
 #trabalhos{background:radial-gradient(90% 70% at 50% 42%,#7a1526,#4f0b18 45%,var(--vinho));padding-top:clamp(56px,8vw,110px)}
@@ -124,5 +121,5 @@ dialog[open]{animation:abre .45s ease-out}
  .bts .bt{flex:1;padding-inline:8px;font-size:19px}.bts .bt::after{display:none}
  #marca{white-space:normal;overflow-wrap:anywhere}
 }
-@media(max-width:600px){.fita,.fita.duas{rotate:1.5deg;padding-inline:10px;gap:8px}nav{justify-content:space-between;padding:10px 8px}nav a{padding:10px 7px;font-size:18px}.bt{font-size:20px;min-height:60px}.bt.gr{--bola:50px;font-size:20px;min-height:70px;padding-left:24px;gap:12px;width:100%;justify-content:space-between}#corda{height:480px}#sai{font-size:18px;min-height:48px}#lista em{margin-top:6px}#dica{font-size:26px}}
+@media(max-width:600px){.fita,.fita.duas{rotate:1.5deg;padding-inline:10px;gap:8px}nav{justify-content:space-between;padding:10px 8px}nav a{padding:10px 7px;font-size:18px}.bt{font-size:20px;min-height:60px}.bt.gr{--bola:50px;font-size:20px;min-height:70px;padding-left:24px;gap:12px;width:100%;justify-content:space-between}#corda{height:480px}#sai{font-size:18px;min-height:48px}#lista em{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}#lista a{transition:none}}

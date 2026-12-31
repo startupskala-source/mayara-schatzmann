@@ -1,4 +1,4 @@
-/* Câmera Canon vintage em 3D, usada na abertura e no varal. Centro = centro da lente; frente = +z. */
+/* Câmera Canon vintage em 3D, usada no varal. Centro = centro da lente; frente = +z. */
 const CAM={vidro:.56,frente:1.17,alca:1.66};
 function estudio(R){ /* painéis de luz que o metal reflete */
  const T=THREE,s=new T.Scene;s.background=new T.Color(0x6b6561);
