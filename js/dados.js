@@ -1,12 +1,12 @@
 /* CONTEÚDO EDITÁVEL: troque textos, imagens e links aqui.
-   itens: caminhos em midia/. Um .mp4 toca como vídeo. */
+   linhas: cada linha mostra as peças lado a lado. Peça = [arquivo em midia/, largura, altura]. Um .mp4 toca como vídeo.
+   {site, cel}: captura da página inteira, no computador e no celular, que rola dentro da moldura. */
 const WHATS='https://wa.me/5547992138348';
 const TRABALHOS=[
- {nome:'Dia de pista',tipo:'Vídeo e fotos de bastidores',cor:'#a9481b',capa:'oculos.webp',itens:['fundo.mp4','captacao.webp','oculos.webp','cabine.webp']},
- {nome:'Chef Maylon Garcia',tipo:'Site',cor:'#1f4d39',capa:'chef-4.webp',itens:['chef-site.webp'],link:'https://maylongarcia.netlify.app/',rotulo:'Abrir o site completo'},
- {nome:'Feed organizado',tipo:'Estruturação de Instagram',cor:'#9c2c55',capa:'feed.webp',itens:['feed.webp']},
- {nome:'Dr. Misael Willy',tipo:'Portfólio',cor:'#24426f',capa:'misael-1.webp',itens:['misael-1.webp','misael-2.webp','misael-3.webp','misael-4.webp','misael-5.webp','misael-6.webp']},
- {nome:'Mesa do chef',tipo:'Portfólio de Maylon Garcia',cor:'#b57f2a',capa:'chef-5.webp',itens:['chef-1.webp','chef-2.webp','chef-3.webp','chef-4.webp','chef-5.webp']}
+ {nome:'Dia de pista',tipo:'Vídeo e fotos de bastidores',linhas:[[['fundo.mp4',720,960],['captacao.webp',800,1199],['cabine.webp',900,1200]]]},
+ {nome:'Chef Maylon Garcia',tipo:'Site e portfólio',link:'https://maylongarcia.netlify.app/',rotulo:'Abrir o site',linhas:[{site:['chef-desk.webp',2040,4025],cel:['chef-cel.webp',780,6582]},[['chef-1.webp',520,924],['chef-2.webp',520,924],['chef-3.webp',520,924],['chef-4.webp',520,924],['chef-5.webp',520,924]]]},
+ {nome:'Dr. Misael Willy',tipo:'Portfólio',linhas:[[['misael-1.webp',360,640],['misael-2.webp',360,640],['misael-3.webp',360,640],['misael-4.webp',360,640],['misael-5.webp',360,640],['misael-6.webp',360,640]]]},
+ {nome:'Feed organizado',tipo:'Estruturação de Instagram',lado:true,linhas:[[['feed.webp',800,1063]]]}
 ];
 const SERVICOS=[
  ['Captação de conteúdo','Fotos e vídeos de bastidores, eventos e produção de conteúdo.','Mayara, quero captação de conteúdo'],

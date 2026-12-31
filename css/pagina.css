@@ -43,20 +43,36 @@ h1{font-size:clamp(50px,8.3vw,156px);line-height:.92;letter-spacing:-.03em;width
 .nome p{max-width:40ch;margin-top:20px;font-size:clamp(20px,1.75vw,27px);line-height:1.38;text-shadow:0 1px 12px #2c0710}
 .bts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
 
-/* varal */
-#trabalhos{background:url(../midia/grao.webp),radial-gradient(90% 70% at 50% 42%,#7a1526,#4f0b18 45%,var(--vinho));padding-top:clamp(56px,8vw,110px)}
+/* portfólio */
+#trabalhos{background:url(../midia/grao.webp),linear-gradient(#3a0812,#4f0b18 30%,var(--vinho));padding-top:clamp(56px,8vw,110px)}
 .cab{padding-inline:var(--g);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:clamp(26px,3vw,44px) 40px}
 .cab p{max-width:30ch;font-size:clamp(21px,1.75vw,27px);line-height:1.4;padding-bottom:.4em}
-#varal{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;margin-top:32px;scrollbar-color:#a3354a transparent}
-#corda{position:relative;height:clamp(520px,72vh,680px);width:max(100%,1240px)}
 .chama{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 32px;padding:clamp(36px,5vw,64px) var(--g) clamp(64px,8vw,110px)}
 .chama p{font:500 clamp(38px,4.4vw,72px)/1.02 "Cormorant Garamond",serif}
-#cena{position:absolute;inset:0;width:100%;height:100%}
-.mono{position:absolute;top:0;bottom:0;width:18.8%;border:0;background:none;cursor:pointer;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 8px 30px;text-align:center}
-.mono b{font:600 clamp(29px,2.2vw,40px)/1.05 "Cormorant Garamond",serif}
-.mono span{font-size:19px;color:#f3bcc4;margin-top:4px}
-.mono:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.mono img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:16px solid var(--c);margin-bottom:26px}
+.obra{padding:clamp(48px,6vw,96px) var(--g) 0}
+.obra+.obra{margin-top:clamp(56px,7vw,120px)}
+.obra+.obra::before{content:"";display:block;height:1px;background:#f7ead633;margin-bottom:clamp(48px,6vw,96px)}
+.obra header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;align-items:end;margin-bottom:clamp(28px,3vw,48px)}
+.obra h3{font-size:clamp(44px,6vw,104px);line-height:1}
+.obra header p{grid-row:2;font-size:clamp(20px,1.6vw,25px);color:#efc9c4}
+.acoes{grid-row:1/3;grid-column:2;display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-end}
+.pecas{display:flex;gap:clamp(10px,1.2vw,20px)}
+.pecas+.pecas,.janela+.pecas{margin-top:clamp(10px,1.2vw,20px)}
+.uma .peca{flex:1}
+.janela{border-radius:12px;overflow:hidden;background:#f5f1ea;box-shadow:0 0 0 1px #f7ead626,0 60px 80px -50px #000}
+.janela+.pecas{margin-top:clamp(28px,3vw,48px)}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 22px;background:#1a0509;color:#f7ead6;font-size:18px;line-height:1.3}
+.barra em{font:400 26px/1 "Covered By Your Grace",cursive;color:#ffb35c;white-space:nowrap;transition:opacity .4s}
+.rolou .barra em{opacity:0}
+.rola{height:min(76svh,820px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8a2a3f #e9dccb}
+.rola:focus-visible{outline-offset:-4px}
+.rola img{width:100%;height:auto}
+.peca{flex:var(--r) 1 0;aspect-ratio:var(--r);padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a0509;cursor:zoom-in;box-shadow:0 40px 60px -40px #000c}
+.peca img,.peca video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.peca:hover img,.peca:hover video{transform:scale(1.03)}}
+.lado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 clamp(36px,6vw,110px);align-items:center}
+.obra.lado::before{grid-column:1/-1}
+.lado header{display:block;margin:0}.lado header p{margin-top:14px}.lado .acoes{justify-content:flex-start;margin-top:32px}
 
 /* história */
 #historia{background:url(../midia/grao.webp),radial-gradient(120% 90% at 80% 100%,#4a0f1c,var(--vinho) 60%);padding:clamp(80px,11vw,180px) var(--g);overflow:hidden}
@@ -106,15 +122,13 @@ footer a{padding:10px 0}
 footer p{display:flex;justify-content:space-between;align-items:center;font:500 16.8vw/1 "Cormorant Garamond",Garamond,serif;letter-spacing:-.045em;color:#6a1628;margin-top:clamp(24px,3vw,50px);white-space:nowrap}
 footer svg{width:.7em;height:.7em;flex:none;margin:.02em .02em 0 .035em}
 
-/* dentro da câmera */
-dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0204;color:var(--creme);overflow:hidden}
+/* peça ampliada */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#160308;color:var(--creme);overflow:hidden}
 dialog::backdrop{background:#0b0204}
 dialog[open]{animation:abre .45s ease-out}
-@keyframes abre{from{opacity:0;transform:scale(1.12)}}
-#paredes{position:absolute;inset:0;width:100%;height:100%}
-#slide{position:absolute;z-index:1;display:grid;place-items:center;border-radius:14px;overflow:hidden;background:#fff8e8}
+@keyframes abre{from{opacity:0}}
+#slide{position:absolute;z-index:1;display:grid;place-items:center;border-radius:6px;overflow:hidden;background:#1a0509;box-shadow:0 40px 80px -30px #000}
 #slide img,#slide video{width:100%;height:100%;object-fit:cover}
-#sombra{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle max(46vh,40vw) at 50% var(--cy,47%),#0b020400 88%,#0b0204aa 108%,#0b0204 128%)}
 #sai,.seta,#legenda{z-index:2}
 #sai{position:absolute;top:14px;right:var(--g);min-height:52px}
 .seta{position:absolute;width:56px;height:56px;border:0;border-radius:50%;background:var(--creme);color:var(--vinho);cursor:pointer;display:grid;place-items:center}
@@ -125,6 +139,10 @@ dialog[open]{animation:abre .45s ease-out}
 [hidden]{display:none!important}
 
 @media(max-width:860px){
+ .obra header{grid-template-columns:minmax(0,1fr)}.acoes{grid-row:3;grid-column:1;justify-content:flex-start;margin-top:14px}
+ .lado{grid-template-columns:minmax(0,1fr);row-gap:32px}
+ .pecas:not(.uma){overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-left:var(--g);scrollbar-width:none}
+ .pecas:not(.uma) .peca{flex:0 0 min(68vw,340px);scroll-snap-align:start}
  #mayara,#contato{grid-template-columns:minmax(0,1fr)}#historia p{margin-left:0}
  #mayara .grande{aspect-ratio:1/1.1}
  #mayara .txt{padding:56px var(--g) 72px}
@@ -135,13 +153,13 @@ dialog[open]{animation:abre .45s ease-out}
  .bts .bt{flex:1;padding-inline:8px;font-size:19px}.bts .bt::after{display:none}
  #marca{white-space:normal;overflow-wrap:anywhere}
 }
-@media(max-width:600px){.fita,.fita.duas{rotate:1.5deg;padding-inline:10px;gap:8px}.bt{font-size:20px;min-height:60px}.bt.gr{--bola:50px;font-size:20px;min-height:70px;padding-left:24px;gap:12px;width:100%;justify-content:space-between}#corda{height:480px}#sai{font-size:18px;min-height:48px}#lista em{margin-top:6px}}
+@media(max-width:600px){.janela{width:86%;margin-inline:auto}.rola{height:62svh}.barra{padding:12px 14px;font-size:15px}.barra em{font-size:22px}.fita,.fita.duas{rotate:1.5deg;padding-inline:10px;gap:8px}.bt{font-size:20px;min-height:60px}.bt.gr{--bola:50px;font-size:20px;min-height:70px;padding-left:24px;gap:12px;width:100%;justify-content:space-between}#sai{font-size:18px;min-height:48px}#lista em{margin-top:6px}}
 /* movimento ligado à rolagem: só transform e opacity */
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
  @keyframes sobe{from{opacity:.0;transform:translateY(60px)}}
  @keyframes corre{from{transform:translateX(5vw)}to{transform:translateX(-5vw)}}
  @keyframes chega{from{transform:scale(1.12)}}
- main h2,#historia p,#mayara .txt p,figure,.cab p,.chama,#lista li,#contato .txt,.duas{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+ main h2,#historia p,#mayara .txt p,figure,.cab p,.obra header,.pecas,.janela,.chama,#lista li,#contato .txt,.duas{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
  .fita.longa div{animation:corre linear both;animation-timeline:view()}
  #mayara .grande{animation:chega linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
  #mayara{overflow:clip}
